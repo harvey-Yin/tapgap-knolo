@@ -1,0 +1,25 @@
+{
+  "name": "tapgap-lab",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "A reproducible target-spacing field guide and local Knolo retrieval demo.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/geometry.test.mjs",
+    "build": "node scripts/build.mjs",
+    "replay": "node scripts/replay.mjs",
+    "verify": "node scripts/verify.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/box": "0.1.2",
+    "@knolo/core": "6.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

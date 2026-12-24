@@ -1,0 +1,38 @@
+[
+  {
+    "id": "shape",
+    "query": "solid square",
+    "marker": "disc",
+    "case": "round"
+  },
+  {
+    "id": "spacing",
+    "query": "probe disc",
+    "marker": "badge",
+    "case": "corner"
+  },
+  {
+    "id": "contact",
+    "query": "tangent contact",
+    "marker": "23.999999",
+    "case": "fraction"
+  },
+  {
+    "id": "scope",
+    "query": "event dispatch",
+    "marker": "dispatch",
+    "case": "stack"
+  },
+  {
+    "id": "recheck",
+    "query": "recheck neighbors",
+    "marker": "565",
+    "case": "neighbors"
+  },
+  {
+    "id": "broad",
+    "query": "hit region",
+    "marker": "disc",
+    "case": "stack"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "shape",
+    "query": "solid square",
+    "fixture": "round",
+    "receipt": "qr_53e3b4c4c3c74752bfa34716",
+    "decision": "clear",
+    "sources": [
+      "shape"
+    ],
+    "route": "matched"
+  },
+  {
+    "id": "spacing",
+    "query": "probe disc",
+    "fixture": "corner",
+    "receipt": "qr_53e2f8d6a54946909a1a8233",
+    "decision": "blocked",
+    "sources": [
+      "spacing"
+    ],
+    "route": "matched"
+  },
+  {
+    "id": "contact",
+    "query": "tangent contact",
+    "fixture": "fraction",
+    "receipt": "qr_51025671b7cb4076bc521a3e",
+    "decision": "blocked",
+    "sources": [
+      "contact"
+    ],
+    "route": "matched"
+  },
+  {
+    "id": "scope",
+    "query": "event dispatch",
+    "fixture": "stack",
+    "receipt": "qr_db9cbc26f6af4d0ba08e2463",
+    "decision": "inspect",
+    "sources": [
+      "scope"
+    ],
+    "route": "matched"
+  },
+  {
+    "id": "recheck",
+    "query": "recheck neighbors",
+    "fixture": "neighbors",
+    "receipt": "qr_bcb83ee3031e4bd7a0248e3e",
+    "decision": "blocked",
+    "sources": [
+      "recheck"
+    ],
+    "route": "matched"
+  },
+  {
+    "id": "broad",
+    "query": "hit region",
+    "fixture": "stack",
+    "receipt": "qr_3b69826e3c7e4e9291a4465b",
+    "decision": "inspect",
+    "sources": [
+      "shape",
+      "spacing",
+      "scope"
+    ],
+    "route": "abstain"
+  }
+]

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>TapGap · A target spacing lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102a32;background:#f6f6ef;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+:root{--ink:#102a32;--mint:#acf4cd;--line:#d7ddd8;--muted:#465d61;--deep:#07634f;--warn:#ab3414}
+main{max-width:1192px;padding:0 29px 44px;margin:auto}
+button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;border:1px solid #b9c9c6;border-radius:9px;background:white;padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--deep);background:#e4f8ef}button:disabled{opacity:.58;cursor:default}button[aria-pressed=true],.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark:hover{background:#035448}*:focus-visible{outline:3px solid #cf4c17;outline-offset:4px}
+a{color:var(--deep);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,5vw,60px);line-height:1.08;letter-spacing:-.04em;max-width:880px;margin:20px 0 15px}
+header,.flex,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:20px 0}.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:760;letter-spacing:-.04em}
+.mark{position:relative;width:40px;height:40px;background:var(--ink);border-radius:10px}
+.mark:before,.mark:after{content:'';position:absolute;top:13px;width:12px;height:12px;border:2px solid var(--mint);border-radius:50%}.mark:before{left:4px}.mark:after{right:4px}
+.tag{font:700 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--deep)}
+.lead{color:var(--muted);max-width:800px;font-size:17px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 16px}nav button{min-height:45px;padding:10px 13px}nav b{font:12px monospace;margin-right:7px;opacity:.92}
+.panes{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+.lab,.panel,section{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.lab{background:#112c37;color:#f4fffa;border-color:#112c37}
+.desk{display:flex;align-items:center;justify-content:center;aspect-ratio:160/96;position:relative;overflow:hidden}
+.desk svg{width:100%;height:auto;display:block}.desk.actual svg{width:160px;height:96px;border:1px dashed #80a8a8;box-sizing:content-box}
+.ribbon{display:flex;align-items:center;justify-content:space-between;padding:12px 19px;border-bottom:1px solid #ffffff26;gap:7px}
+.ribbon .tag{color:#b3d7d4}.ribbon button{background:#1d4653;color:#f8fff9;border-color:#46717c;min-height:38px;padding:6px 11px}
+.ribbon button[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.legend{display:flex;gap:14px 24px;flex-wrap:wrap;color:#cedfe3;font-size:13px;padding:14px 19px;border-top:1px solid #ffffff22}
+.legend span{display:flex;gap:9px;align-items:center}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--mint)}
+.legend .ring{border-radius:50%;border:2px dashed #ffc86b;background:transparent}.legend .danger{height:3px;background:#ff785d}
+.panel,section{padding:24px}.panel h2{font-size:23px;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}.panel p{font-size:15px;color:var(--muted)}
+.state{margin:16px 0;background:#f7f9f8;padding:13px 15px;border-radius:10px}
+.state span{color:var(--deep);font-size:15px;font-weight:720}
+.state span.blocked{color:var(--warn)}.state span.inspect{color:#865809}.state code{display:block;color:#283e47;font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.65;margin-top:4px}
+.buttons{display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap}.buttons button{width:46px;font-size:20px;padding:5px}
+.buttons button:last-child{margin-left:auto;width:auto;font-size:14px;padding:4px 11px}
+#repair{width:100%}#why{padding-top:14px;color:#38535a}.statusline{min-height:23px;font-size:13px;color:var(--deep);margin-top:6px}
+section{margin-top:16px}section h2{font-size:23px;margin-bottom:6px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.flow article{border:1px solid #dce4df;background:#fafbf9;padding:17px 18px;border-radius:12px;color:#365156}
+.flow h3{font-size:19px;color:var(--ink);margin:5px 0}.guide{display:flex;gap:8px;align-items:center;overflow-wrap:anywhere;flex-wrap:wrap}.guide b{font-family:monospace;font-size:13px;padding:3px 7px;border:1px solid #b2ccc1;background:white;border-radius:6px}
+.flow article p{font-size:14px;margin-top:8px}
+.rule{padding:15px 0;color:#486268;font-size:15px;max-width:980px}
+details{margin-top:15px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;padding:10px 0;color:var(--deep);font-weight:680}
+pre{font:13px/1.6 Consolas,monospace;max-height:300px;padding:15px;background:#f4f7f5;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;border-radius:9px}
+.footer{font-size:13px;margin:22px 3px 0;color:var(--muted)}
+@media(max-width:850px){.panes{grid-template-columns:1fr}.flow{grid-template-columns:1fr}main{padding:0 15px 30px}.panel,section{padding:17px}.desk{max-height:440px}.desk svg{height:100%}.buttons button{min-width:44px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:7px 5px;font-size:13px}nav b{display:none}}
+@media(max-width:520px){nav{grid-template-columns:repeat(2,1fr)}.legend{font-size:12px;gap:10px}.ribbon{padding:10px 12px}header .tag{display:none}.lead{font-size:15px}.ribbon .tag{font-size:10px}section h2{font-size:21px}}
+</style></head><body><main>
+<header><div class="brand"><i class="mark" aria-hidden="true"></i>TapGap</div><span class="tag">Knolo &nbsp; / &nbsp; local field guide &nbsp; 01</span><button type="button" id="lang">中文</button></header>
+<h1 id="heading"></h1><p id="lead" class="lead"></p>
+<nav id="scenes" aria-label="Cases"></nav>
+<div class="panes">
+<div class="lab"><div class="ribbon"><span id="scale" class="tag"></span><button id="actual" aria-pressed="false">1 ∶ 1</button></div>
+<div id="visual" class="desk"></div>
+<div class="legend"><span><i></i><em id="hit"></em></span><span><i class="ring"></i><em id="probe"></em></span><span><i class="danger"></i><em id="conflict"></em></span></div></div>
+<article class="panel"><h2 id="title"></h2><p id="question"></p><div class="state" aria-live="polite"><span id="decision"></span><code id="numbers"></code></div>
+<div class="flex"><label id="move" class="tag"></label><span id="coord"></span></div>
+<div class="buttons"><button data-x="-1" data-y="0">←</button><button data-x="0" data-y="-1">↑</button><button data-x="0" data-y="1">↓</button><button data-x="1" data-y="0">→</button><button id="reset"></button></div>
+<button class="dark" id="repair"></button><div class="statusline" id="change" role="status"></div>
+<p id="why"></p></article></div>
+<section><span class="tag">Knolo · MCP</span><h2 id="querytitle"></h2>
+<p class="rule" id="queryintro"></p><div class="flow" id="flow"></div>
+<details><summary id="about"></summary><pre id="evidence"></pre></details>
+<details><summary id="layout"></summary><pre id="coords"></pre></details>
+</section>
+<footer class="footer"><span>TapGap · Apache-2.0 · <span id="local"></span></span><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener noreferrer">W3C · WCAG 2.2 SC 2.5.8 ↗</a></footer>
+</main><script>
+/*CODE*/
+</script></body></html>

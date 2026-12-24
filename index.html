@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>TapGap · A target spacing lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102a32;background:#f6f6ef;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+:root{--ink:#102a32;--mint:#acf4cd;--line:#d7ddd8;--muted:#465d61;--deep:#07634f;--warn:#ab3414}
+main{max-width:1192px;padding:0 29px 44px;margin:auto}
+button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;border:1px solid #b9c9c6;border-radius:9px;background:white;padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--deep);background:#e4f8ef}button:disabled{opacity:.58;cursor:default}button[aria-pressed=true],.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark:hover{background:#035448}*:focus-visible{outline:3px solid #cf4c17;outline-offset:4px}
+a{color:var(--deep);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,5vw,60px);line-height:1.08;letter-spacing:-.04em;max-width:880px;margin:20px 0 15px}
+header,.flex,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:20px 0}.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:760;letter-spacing:-.04em}
+.mark{position:relative;width:40px;height:40px;background:var(--ink);border-radius:10px}
+.mark:before,.mark:after{content:'';position:absolute;top:13px;width:12px;height:12px;border:2px solid var(--mint);border-radius:50%}.mark:before{left:4px}.mark:after{right:4px}
+.tag{font:700 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--deep)}
+.lead{color:var(--muted);max-width:800px;font-size:17px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 16px}nav button{min-height:45px;padding:10px 13px}nav b{font:12px monospace;margin-right:7px;opacity:.92}
+.panes{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+.lab,.panel,section{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.lab{background:#112c37;color:#f4fffa;border-color:#112c37}
+.desk{display:flex;align-items:center;justify-content:center;aspect-ratio:160/96;position:relative;overflow:hidden}
+.desk svg{width:100%;height:auto;display:block}.desk.actual svg{width:160px;height:96px;border:1px dashed #80a8a8;box-sizing:content-box}
+.ribbon{display:flex;align-items:center;justify-content:space-between;padding:12px 19px;border-bottom:1px solid #ffffff26;gap:7px}
+.ribbon .tag{color:#b3d7d4}.ribbon button{background:#1d4653;color:#f8fff9;border-color:#46717c;min-height:38px;padding:6px 11px}
+.ribbon button[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+.legend{display:flex;gap:14px 24px;flex-wrap:wrap;color:#cedfe3;font-size:13px;padding:14px 19px;border-top:1px solid #ffffff22}
+.legend span{display:flex;gap:9px;align-items:center}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--mint)}
+.legend .ring{border-radius:50%;border:2px dashed #ffc86b;background:transparent}.legend .danger{height:3px;background:#ff785d}
+.panel,section{padding:24px}.panel h2{font-size:23px;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}.panel p{font-size:15px;color:var(--muted)}
+.state{margin:16px 0;background:#f7f9f8;padding:13px 15px;border-radius:10px}
+.state span{color:var(--deep);font-size:15px;font-weight:720}
+.state span.blocked{color:var(--warn)}.state span.inspect{color:#865809}.state code{display:block;color:#283e47;font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.65;margin-top:4px}
+.buttons{display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap}.buttons button{width:46px;font-size:20px;padding:5px}
+.buttons button:last-child{margin-left:auto;width:auto;font-size:14px;padding:4px 11px}
+#repair{width:100%}#why{padding-top:14px;color:#38535a}.statusline{min-height:23px;font-size:13px;color:var(--deep);margin-top:6px}
+section{margin-top:16px}section h2{font-size:23px;margin-bottom:6px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.flow article{border:1px solid #dce4df;background:#fafbf9;padding:17px 18px;border-radius:12px;color:#365156}
+.flow h3{font-size:19px;color:var(--ink);margin:5px 0}.guide{display:flex;gap:8px;align-items:center;overflow-wrap:anywhere;flex-wrap:wrap}.guide b{font-family:monospace;font-size:13px;padding:3px 7px;border:1px solid #b2ccc1;background:white;border-radius:6px}
+.flow article p{font-size:14px;margin-top:8px}
+.rule{padding:15px 0;color:#486268;font-size:15px;max-width:980px}
+details{margin-top:15px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;padding:10px 0;color:var(--deep);font-weight:680}
+pre{font:13px/1.6 Consolas,monospace;max-height:300px;padding:15px;background:#f4f7f5;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;border-radius:9px}
+.footer{font-size:13px;margin:22px 3px 0;color:var(--muted)}
+@media(max-width:850px){.panes{grid-template-columns:1fr}.flow{grid-template-columns:1fr}main{padding:0 15px 30px}.panel,section{padding:17px}.desk{max-height:440px}.desk svg{height:100%}.buttons button{min-width:44px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:7px 5px;font-size:13px}nav b{display:none}}
+@media(max-width:520px){nav{grid-template-columns:repeat(2,1fr)}.legend{font-size:12px;gap:10px}.ribbon{padding:10px 12px}header .tag{display:none}.lead{font-size:15px}.ribbon .tag{font-size:10px}section h2{font-size:21px}}
+</style></head><body><main>
+<header><div class="brand"><i class="mark" aria-hidden="true"></i>TapGap</div><span class="tag">Knolo &nbsp; / &nbsp; local field guide &nbsp; 01</span><button type="button" id="lang">中文</button></header>
+<h1 id="heading"></h1><p id="lead" class="lead"></p>
+<nav id="scenes" aria-label="Cases"></nav>
+<div class="panes">
+<div class="lab"><div class="ribbon"><span id="scale" class="tag"></span><button id="actual" aria-pressed="false">1 ∶ 1</button></div>
+<div id="visual" class="desk"></div>
+<div class="legend"><span><i></i><em id="hit"></em></span><span><i class="ring"></i><em id="probe"></em></span><span><i class="danger"></i><em id="conflict"></em></span></div></div>
+<article class="panel"><h2 id="title"></h2><p id="question"></p><div class="state" aria-live="polite"><span id="decision"></span><code id="numbers"></code></div>
+<div class="flex"><label id="move" class="tag"></label><span id="coord"></span></div>
+<div class="buttons"><button data-x="-1" data-y="0">←</button><button data-x="0" data-y="-1">↑</button><button data-x="0" data-y="1">↓</button><button data-x="1" data-y="0">→</button><button id="reset"></button></div>
+<button class="dark" id="repair"></button><div class="statusline" id="change" role="status"></div>
+<p id="why"></p></article></div>
+<section><span class="tag">Knolo · MCP</span><h2 id="querytitle"></h2>
+<p class="rule" id="queryintro"></p><div class="flow" id="flow"></div>
+<details><summary id="about"></summary><pre id="evidence"></pre></details>
+<details><summary id="layout"></summary><pre id="coords"></pre></details>
+</section>
+<footer class="footer"><span>TapGap · Apache-2.0 · <span id="local"></span></span><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener noreferrer">W3C · WCAG 2.2 SC 2.5.8 ↗</a></footer>
+</main><script>
+'use strict'
+// SPDX-License-Identifier: Apache-2.0
+// Coordinates in doubled millionths of one CSS pixel. Every predicate is exact for
+// the accepted decimal grid. Only *displayed* distances go through Math.hypot.
+const U = 2_000_000n, R = 12n * U
+const sq = a => a*a
+const abs = a => a < 0n ? -a : a
+const nonneg = a => a < 0n ? 0n : a
+const px = n => Number(n) / Number(U)
+const fields = new Set(['id','x','y','w','h','r'])
+
+function units(n) {
+  if (typeof n !== 'number' || !Number.isFinite(n) || Math.abs(n) > 1e6)
+    throw new TypeError('Use finite CSS pixel numbers within ±1,000,000')
+  const [a,b=''] = String(Math.abs(n)).split('.')
+  if (!/^\d+$/.test(a) || !/^\d{0,6}$/.test(b))
+    throw new RangeError('Use at most six decimal places. No silent rounding.')
+  return (n < 0 ? -2n : 2n) * BigInt(a + b.padEnd(6,'0'))
+}
+
+// Each hit region is an axis-aligned rectangular core plus a radius-r disc.
+// A sharp-cornered button uses r=0. A circle has w=h=2r.
+function normalize(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t) ||
+      Object.keys(t).some(k => !fields.has(k)))
+    throw new TypeError('Expected one hit area {id,x,y,w,h,r?}. Verify shape and clipping first.')
+  if (typeof t.id !== 'string' || !/^[a-zA-Z0-9_-]{1,40}$/.test(t.id))
+    throw new TypeError('Use an ASCII target id with 1–40 letters, digits, - or _')
+  const [x,y,w,h,r] = [t.x,t.y,t.w,t.h,t.r === undefined ? 0 : t.r].map(units)
+  if (w <= 0n || h <= 0n || r < 0n || 2n*r > w || 2n*r > h)
+    throw new RangeError('Both spans must be positive. Radius must fit both spans.')
+  const ax=w/2n-r, ay=h/2n-r
+  // Convexity and central symmetry make the centered square the optimal one.
+  // Test the distance of a corner from the core without taking a square root.
+  const large = sq(nonneg(R-ax)) + sq(nonneg(R-ay)) <= sq(r)
+  return {id:t.id,x:x+w/2n,y:y+h/2n,r,ax,ay,large}
+}
+
+function collision(a,b) {
+  const dx=abs(a.x-b.x)-a.ax-b.ax, dy=abs(a.y-b.y)-a.ay-b.ay, r=a.r+b.r
+  if (!r) return dx<0n && dy<0n
+  return sq(nonneg(dx)) + sq(nonneg(dy)) < sq(r)
+}
+
+function witness(a,b,virtual) {
+  const dx=nonneg(abs(a.x-b.x)-(virtual?0n:b.ax))
+  const dy=nonneg(abs(a.y-b.y)-(virtual?0n:b.ay))
+  const limit=R+(virtual?R:b.r)
+  const delta=sq(dx)+sq(dy)-sq(limit)
+  return {
+    other:b.id, surface:virtual?'circle':'target',
+    relation:delta<0n?'intrudes':delta===0n?'tangent':'clear',
+    // Decimal strings expose the exact decision, including sub-pixel cases.
+    dx:px(dx), dy:px(dy), limit:px(limit), deltaUnits2:String(delta),
+    marginPx:Math.hypot(px(dx),px(dy))-px(limit)
+  }
+}
+
+function evaluate(targets) {
+  if (!Array.isArray(targets) || !targets.length || targets.length>128)
+    throw new RangeError('Inspect a local cluster of 1 to 128 targets')
+  const ts=Array.from(targets,normalize)
+  if (new Set(ts.map(t=>t.id)).size !== ts.length) throw new TypeError('Duplicate target id')
+  const overlaps=[]
+  for (let i=0;i<ts.length;i++) for (let j=i+1;j<ts.length;j++)
+    if (collision(ts[i],ts[j])) overlaps.push([ts[i].id,ts[j].id])
+  // An overlap makes the effective hit shapes ambiguous. Never award a pass.
+  if (overlaps.length) return {decision:'inspect',overlaps,targets:[]}
+  const results=ts.map(a=>{
+    const checks=[]
+    if (!a.large) for (const b of ts) {
+      if (b===a) continue
+      checks.push(witness(a,b,false))
+      if (!b.large) checks.push(witness(a,b,true))
+    }
+    const failed=checks.some(p=>p.relation==='intrudes')
+    return {id:a.id,cx:px(a.x),cy:px(a.y),size:a.large,checks,
+      decision:a.large?'size':failed?'blocked':'spacing'}
+  })
+  return {decision:results.some(a=>a.decision==='blocked')?'blocked':'clear',overlaps,targets:results}
+}
+
+// Search a finite edit space. First hit is optimal *in this space only*.
+// No monotonicity assumption: a move can take a button nearer a third control.
+function repair(targets,id,bounds,maxStep=48) {
+  const before=evaluate(targets)
+  if (!targets.some(t=>t.id===id)) throw new Error('Unknown moving target')
+  if (!Number.isInteger(maxStep)||maxStep<0||maxStep>256) throw new RangeError('Invalid search budget')
+  if (!bounds||units(bounds.w)<=0n||units(bounds.h)<=0n) throw new RangeError('Finite positive bounds required')
+  const inside=t=>t.x>=0 && t.y>=0 && units(t.x)+units(t.w)<=units(bounds.w) && units(t.y)+units(t.h)<=units(bounds.h)
+  if (!targets.every(inside)) throw new RangeError('Viewport must contain all initial targets')
+  if (before.decision!=='blocked') return null
+  for (let step=1;step<=maxStep;step++) {
+    for (const [dx,dy] of [[step,0],[0,step],[-step,0],[0,-step]]) {
+      const next=targets.map(t=>t.id!==id ? t : {...t,x:px(units(t.x)+BigInt(dx)*U),y:px(units(t.y)+BigInt(dy)*U)})
+      if (next.every(inside)&&evaluate(next).decision==='clear') return {id,dx,dy,targets:next}
+    }
+  }
+  return null
+}
+
+
+// SPDX-License-Identifier: Apache-2.0
+// 160 × 96 CSS px. Letter IDs are stable across the guide, browser and CLI.
+const tile=(id,x,y,w,h=w,r=0)=>({id,x,y,w,h,r})
+const cases=[
+  {id:'corner',label:'The square',title:'Does the badge have room?',
+    zh:'方形按钮旁的小角标',ask:'The centers are over 24 px apart. Which test could still fail?',
+    why:'A is 24 × 24. B is just 6 × 6. The nearest point of the real square is only √50 px from B’s center. Its 12 px probe cuts that corner.',
+    guide:'spacing',moving:'B',expected:'blocked',targets:[tile('A',58,30,24),tile('B',84,56,6)]},
+  {id:'round',label:'Same boxes',title:'Change only the hit shape',
+    zh:'同一对边界框，改为圆形',ask:'What happens if A is a disc inscribed in the same box?',
+    why:'Neither shape can contain a 24 px square. Their centers are √578 px apart. Both 12 px probes clear each other and the opposite hit areas. This fragile result is a diagnostic, not advice to shrink controls.',
+    guide:'shape',moving:'B',expected:'clear',targets:[tile('A',58,30,24,24,12),tile('B',84,56,6)]},
+  {id:'touch',label:'Touch',title:'The exact contact case',
+    zh:'间距恰好够',ask:'Can two 20 × 20 buttons share a 4 px gutter?',
+    why:'Their centers are exactly 24 CSS px apart. The two probes meet at one point, with no interior overlap. This matches row 2 of W3C figure 5.',
+    guide:'contact',moving:'B',expected:'clear',targets:[tile('A',58,38,20),tile('B',82,38,20)]},
+  {id:'fraction',label:'Nudge',title:'One millionth of a pixel',
+    zh:'只差百万分之一像素',ask:'Both displayed distances may round to 24. Are they equal?',
+    why:'B moved left by 0.000001 CSS px. The exact squared-distance comparison flips, even though a two-decimal display still says 24.00.',
+    guide:'contact',moving:'B',expected:'blocked',targets:[tile('A',58,38,20),tile('B',81.999999,38,20)]},
+  {id:'strip',label:'Wide bar',title:'The other shape still counts',
+    zh:'长条命中区不能只看中心',ask:'Do distant centers settle the question?',
+    why:'A is a long, thin hit area. Both controls need spacing. B’s probe meets the real lower edge of A before it can reach the far-away probe of A.',
+    guide:'spacing',moving:'B',expected:'blocked',targets:[tile('A',22,26,103,16),tile('B',105,45,12)]},
+  {id:'neighbors',label:'Third control',title:'A one-pixel fix can backfire',
+    zh:'下一颗按钮会挡住修复位置',ask:'Does sliding B one pixel right solve the row?',
+    why:'The two gaps need independent checks. Moving B right helps the first pair and hurts the second. A small vertical move clears both. The search tests the complete cluster again.',
+    guide:'recheck',moving:'B',expected:'blocked',targets:[tile('A',46,38,20),tile('B',69,38,20),tile('C',93,38,20)]},
+  {id:'stack',label:'Overlap',title:'A reason to ask for better evidence',
+    zh:'命中区域不清楚时停止推断',ask:'Which control actually receives a pointer at the overlap?',
+    why:'The two supplied hit regions overlap. Without the actual dispatch regions, the checker declines to give either target a result. Inspect layering and event handling first.',
+    guide:'scope',moving:'B',expected:'inspect',targets:[tile('A',54,32,32),tile('B',78,43,24)]},
+  {id:'rail',label:'Full size',title:'Large targets can abut',
+    zh:'相邻的达标按钮',ask:'Is a gap mandatory between every two controls?',
+    why:'These square controls each hold a complete 24 px square. Neither requires a spacing probe. The guide still recommends generous, easy-to-hit controls.',
+    guide:'shape',moving:'B',expected:'clear',targets:[tile('A',56,36,24),tile('B',80,36,24)]}
+]
+
+const records=[{"id":"shape","query":"solid square","fixture":"round","receipt":"qr_53e3b4c4c3c74752bfa34716","decision":"clear","sources":["shape"],"route":"matched"},{"id":"spacing","query":"probe disc","fixture":"corner","receipt":"qr_53e2f8d6a54946909a1a8233","decision":"blocked","sources":["spacing"],"route":"matched"},{"id":"contact","query":"tangent contact","fixture":"fraction","receipt":"qr_51025671b7cb4076bc521a3e","decision":"blocked","sources":["contact"],"route":"matched"},{"id":"scope","query":"event dispatch","fixture":"stack","receipt":"qr_db9cbc26f6af4d0ba08e2463","decision":"inspect","sources":["scope"],"route":"matched"},{"id":"recheck","query":"recheck neighbors","fixture":"neighbors","receipt":"qr_bcb83ee3031e4bd7a0248e3e","decision":"blocked","sources":["recheck"],"route":"matched"},{"id":"broad","query":"hit region","fixture":"stack","receipt":"qr_3b69826e3c7e4e9291a4465b","decision":"inspect","sources":["shape","spacing","scope"],"route":"abstain"}]
+const pin={"sha256":"b6d9e88c2503f56f48d2ef49688d5bf1194abb726616177e5386b7b75a57a411","stateRoot":"sha256-fc5602fb5a53815270e38680d134163f7146c908d0058d90635ed635ac5f52e7"}
+// SPDX-License-Identifier: Apache-2.0
+const $=id=>document.getElementById(id)
+let zh=location.hash==='#zh',current=0,scene=cases[0],positions=[],fix=null
+const words=(en,cn)=>zh?cn:en
+const chinese=[
+ ['方角','中心相距超过 24 像素，为什么还会挤到一起？','A 的方形区域是 24 × 24。小角标 B 的中心到 A 最近的角只有 √50 像素，半径 12 像素的检测圆探入了 A。'],
+ ['圆角','保持边界框不变，只把 A 的实际命中区换成圆形。','两个控件都放不下边长 24 像素的正方形。两中心相距 √578 像素，检测圆之间和它们与对方命中区都没有侵入。余量非常小，实际设计应尽量留足空间。'],
+ ['正好','两个 20 × 20 的方块之间留 4 像素，够吗？','两个圆心相距正好 24 像素。两圆相切，内部没有侵入。参考 W3C 图 5 的第二行。'],
+ ['微调','如果只显示两位小数，差异还看得出来吗？','B 向左移动了 0.000001 像素。两位小数仍然显示 24.00，精确计算的结论却变了。'],
+ ['长条','中心足够远，还要看什么？','A 的高度不足，B 的检测圆碰到了 A 的真实下边缘。只测两圆之间的距离会漏掉它。'],
+ ['三连','把 B 向右移一像素会怎样？','B 向右移能解决左侧的问题，却会挤到右侧的 C。改成沿竖直方向移动 7 像素，可以同时避开两个邻居。'],
+ ['重叠','点在重叠位置时，谁会收到事件？','两个标注的区域重叠，现有信息不足以判断点击会落在哪里。先检查叠放顺序、遮挡和事件处理。'],
+ ['满尺寸','每一对控件之间都必须留缝吗？','两个方形区域都能放下完整的 24 像素正方形。它们都符合尺寸条件。实际操作时，保留额外空间更友好。']
+]
+const bounds={w:160,h:96}
+const offset=(a,b)=>Number((a+b).toFixed(6))
+const put=(id,en,cn)=>$(id).textContent=words(en,cn)
+function frame(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ put('lang','中文','English')
+ put('heading','Same boxes. Enough room to tap?','同样的边界框，点击空间够吗？')
+ put('lead','Keep the boxes in place. Switch from a square to a circle, then nudge B. Test eight small layouts against the size and spacing geometry in WCAG 2.2.','方形换成圆形，再挪一挪 B。用八个例子检验 WCAG 2.2 中按钮的尺寸和间距条件。')
+ put('hit','Hit area','实际命中区');put('probe','24 px probe','直径 24 像素的检测圆');put('conflict','Intrusion','侵入')
+ put('move','Move B · 1 CSS px','移动 B · 每步 1 像素')
+ put('reset','Reset','复位')
+ put('actual','1 ∶ 1','原始尺寸')
+ put('local','Offline · no tracking','离线运行 · 不收集数据')
+ put('querytitle','Two verified receipts. Which one helps?','两份凭证都是真的，哪份能解决问题？')
+ put('queryintro','In the overlap case, the reviewer needs to know which control receives the event. Replay two real searches of the same local pack. The receipt checks the retrieval. The geometry and the decision need their own evidence.','在重叠案例中，需要查清哪个按钮收到点击事件。两次检索都来自相同的本地知识包。凭证能核验检索过程，具体几何关系仍需另行计算。')
+ put('about','See the recorded searches, pin and limits','查看查询记录、知识包标识与适用范围')
+ put('layout','Inspect current coordinates and exact comparisons','查看当前坐标和精确比较过程')
+ $('scenes').setAttribute('aria-label',words('Cases','案例'))
+ const entries=cases.map((x,i)=>{
+   const b=document.createElement('button');b.type='button';b.innerHTML='<b>0'+(i+1)+'</b>'+words(x.label,chinese[i][0])
+   b.addEventListener('click',()=>selectCase(i));return b
+ })
+ $('scenes').replaceChildren(...entries)
+ document.querySelectorAll('[data-x]').forEach((b,i)=>b.setAttribute('aria-label',words(['Left','Up','Down','Right'][i]+' one pixel','向'+['左','上','下','右'][i]+'一像素')))
+ $('flow').innerHTML=['broad','scope'].map((id,i)=>{
+   const row=records.find(x=>x.id===id)
+   const desc=i?words('One matching note asks who receives the interaction. With overlapping regions, request better evidence before deciding.','只找到一篇讨论事件派发的笔记。区域重叠时，应先核实真实命中区。'):
+   words('Three notes match. Taking the first one would send the reviewer to the dimensions of a shape. Keep the question open.','三篇笔记都命中。第一篇只在讲形状，暂时不下判断。')
+   return '<article><span class="tag">'+words('Verified query','已核验的查询')+' 0'+(i+1)+'</span><h3>“'+row.query+'”</h3><div class="guide">'+row.sources.map(k=>'<b>'+k+'</b>').join(' → ')+'</div><p>'+desc+'</p></article>'
+ }).join('')
+ $('evidence').textContent=words('Recorded Knolo retrievals. The browser makes no live calls. Verify with npm run verify.\\nCluster checks cover only disjoint, axis-aligned rounded rectangles in CSS px. Review actual dispatch, other states, and WCAG exceptions separately. No page-level verdict.','下方为已保存的 Knolo 结果，页面不发起实时请求。可运行 npm run verify 复核。\\n这里只检查互不重叠、与坐标轴对齐的矩形和等半径圆角矩形。请单独核实真实点击区域、其他界面状态和例外条款。结论仅覆盖示例。').replaceAll('\\n','\n')+'\n\n'+JSON.stringify({pin,queries:records},null,2)
+}
+function selectCase(i){current=i;scene=cases[i];positions=scene.targets.map(t=>({...t}));draw()}
+function draw(message=''){
+ const v=evaluate(positions),actual=$('visual').classList.contains('actual')
+ Array.from($('scenes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ put('title',scene.title,scene.zh);put('question',scene.ask,chinese[current][1])
+ put('scale',actual?'160 × 96 CSS px':'Magnified · CSS px',actual?'160 × 96 CSS 像素':'放大展示 · CSS 像素')
+ put('why','Original layout · '+scene.why,'原始布局 · '+chinese[current][2])
+ const b=positions.find(t=>t.id==='B')
+ $('coord').textContent='('+b.x+', '+b.y+')'
+ const names={inspect:words('Inspect the hit areas','需要查明真实命中区'),blocked:words('Spacing conflict','存在间距冲突'),clear:words('Geometry clears','几何检查通过')}
+ $('decision').textContent=names[v.decision];$('decision').className=v.decision
+ let s='<defs><pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#9cb9ca" opacity=".24" stroke-width=".17"/></pattern></defs><rect width="160" height="96" fill="url(#grid)"/>'
+ const evidenceLines=[]
+ positions.forEach((t,i)=>{
+   const cx=t.x+t.w/2,cy=t.y+t.h/2
+   s+='<rect x="'+t.x+'" y="'+t.y+'" rx="'+t.r+'" width="'+t.w+'" height="'+t.h+'" fill="'+(i===1?'#ffc76a':'#acf4cd')+'" fill-opacity=".93"/>'
+   const reach=Math.max(t.h/2,12),sy=cy<48?Math.max(6,cy-reach-6):Math.min(92,cy+reach+8)
+   s+='<text x="'+cx+'" y="'+sy+'" font-family="system-ui" text-anchor="middle" fill="#eef9f8" font-size="3.65">'+t.id+' · '+t.w+'×'+t.h+'</text>'
+ })
+ for(const a of v.targets) {
+   if(!a.size)s+='<circle cx="'+a.cx+'" cy="'+a.cy+'" r="12" stroke="#ffd06b" stroke-width=".65" stroke-dasharray="1.6 1.25" fill="#ffd588" fill-opacity=".08"/>'
+   s+='<circle cx="'+a.cx+'" cy="'+a.cy+'" r=".78" fill="#152d38" stroke="#f9faf0" stroke-width=".28"/>'
+   for(const test of a.checks.filter(p=>p.relation==='intrudes')){
+    const other=v.targets.find(k=>k.id===test.other),z=Math.sign(other.cx-a.cx),h=Math.sign(other.cy-a.cy)
+    const x=a.cx+test.dx*z,y=a.cy+test.dy*h
+    s+='<path stroke="#ff704f" stroke-width=".95" d="M'+a.cx+' '+a.cy+'L'+x+' '+y+'"/><circle cx="'+x+'" cy="'+y+'" r="1" fill="#ff704f"/>'
+    evidenceLines.push(a.id+' → '+test.other+' · '+(test.surface==='circle'?words('probe','检测圆'):words('hit area','命中区'))+' · '+test.dx+'² + '+test.dy+'² < '+test.limit+'²')
+   }
+ }
+ const desc=positions.map(a=>a.id+' '+a.w+'×'+a.h+' @ '+a.x+','+a.y).join('. ')
+ $('visual').innerHTML='<svg viewBox="0 0 160 96" role="img" aria-label="'+desc+'">'+s+'</svg>'
+ $('numbers').textContent=v.decision==='inspect'?words('Overlap','重叠')+' · '+v.overlaps.map(x=>x.join(' + ')).join(', '):
+   evidenceLines[0]||v.targets.map(t=>t.id+' '+(t.size?words('size','尺寸'):words('spacing','间距'))).join('  ·  ')
+ $('coords').textContent=JSON.stringify({positions,result:v},null,2)
+ fix=repair(positions,'B',bounds)
+ const hint=fix?words('Try move','试用位移')+' · Δx '+fix.dx+' / Δy '+fix.dy:v.decision==='clear'?words('All supplied targets clear','当前布局已通过'):words('Review manually','需要人工核对')
+ $('repair').textContent=hint;$('repair').disabled=!fix
+ $('change').textContent=message
+}
+$('lang').onclick=()=>{zh=!zh;frame();draw()}
+$('actual').onclick=()=>{$('actual').setAttribute('aria-pressed',$('visual').classList.toggle('actual'));draw()}
+$('reset').onclick=()=>selectCase(current)
+$('repair').onclick=()=>{if(fix){positions=fix.targets;draw(words('Whole-pixel move applied. All neighbors checked.','已移动 B，并重新检查所有相邻控件。'))}}
+document.querySelectorAll('[data-x]').forEach(el=>el.onclick=()=>{
+ const b=positions.find(t=>t.id==='B'),x=offset(b.x,Number(el.dataset.x)),y=offset(b.y,Number(el.dataset.y))
+ if(x<0||x+b.w>bounds.w||y<0||y+b.h>bounds.h){$('change').textContent=words('Viewport edge reached.','已到达边界。');return}
+ b.x=x;b.y=y;draw()
+})
+frame();selectCase(0)
+
+</script></body></html>
